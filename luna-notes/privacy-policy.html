@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Luna Notes</title>
+<style>
+  :root {
+    --bg: #0A0620;
+    --surface: #150E35;
+    --card: #1E1650;
+    --gold: #FFD54F;
+    --purple: #7C4DFF;
+    --text-primary: #F5F0FF;
+    --text-secondary: #B0A8D0;
+    --text-muted: #6B6388;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    background: linear-gradient(180deg, #0A0620 0%, #150E35 100%);
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 100px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .moon img {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .updated {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(124, 77, 255, 0.25);
+    border-radius: 16px;
+    padding: 28px 28px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2::before {
+    content: "✦";
+    color: var(--gold);
+    font-size: 14px;
+  }
+  p, li {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(124,77,255,0.15);
+    color: var(--text-secondary);
+  }
+  th {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  a { color: var(--gold); }
+  .contact {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  .placeholder {
+    color: var(--gold);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="moon"><img src="app-icon.png" alt="Luna Notes icon"></div>
+    <h1>Luna Notes Privacy Policy</h1>
+    <div class="updated">Last updated: June 2026</div>
+  </header>
+
+  <div class="card">
+    <h2>Overview</h2>
+    <p>
+      Luna Notes ("we," "our," or "the app") is a note-taking application that lets you create,
+      organize, and optionally sync your notes with your Google account. This Privacy Policy
+      explains what information we collect, how we use it, and the choices you have. By using
+      Luna Notes, you agree to the practices described here.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Information We Collect</h2>
+    <p>We collect only the information needed to provide the app's features:</p>
+    <table>
+      <tr><th>Data Type</th><th>Purpose</th><th>Stored Where</th></tr>
+      <tr><td>Note content (titles, body text, categories, attachments)</td><td>Core app functionality</td><td>Local device storage; optionally synced to your Google account</td></tr>
+      <tr><td>Google account info (email, basic profile)</td><td>Sign-in and Google sync</td><td>Provided by Google Sign-In; not stored on our servers</td></tr>
+      <tr><td>App lock PIN (hashed)</td><td>App security</td><td>Local secure storage only — never transmitted</td></tr>
+      <tr><td>Biometric data</td><td>Unlocking the app</td><td>Processed entirely by your device's OS; never accessed or stored by us</td></tr>
+      <tr><td>App preferences (theme, settings)</td><td>Personalization</td><td>Local device storage</td></tr>
+      <tr><td>Diagnostic/crash logs (if enabled)</td><td>Bug fixing and stability</td><td>Aggregated, anonymized</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Google Sync</h2>
+    <p>
+      If you choose to enable sync, Luna Notes connects to your Google account to read, create,
+      update, and delete notes you manage within the app. We request only the minimum permissions
+      necessary for this feature, and access is used solely to keep your notes synchronized across
+      your devices. We do not read, share, or analyze the content of your notes for advertising or
+      any purpose unrelated to providing the sync feature, and your note content is never sold.
+    </p>
+    <p>
+      You can disconnect Google sync at any time from Settings → Account & Sync → Sign Out. Doing
+      so revokes the app's access token; any notes already on your device remain available locally.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>How We Use Your Information</h2>
+    <ul>
+      <li>To store and display your notes within the app</li>
+      <li>To synchronize notes across your devices via your Google account, if enabled</li>
+      <li>To secure the app using your PIN or biometric unlock</li>
+      <li>To remember your app preferences (theme, layout, default category)</li>
+      <li>To diagnose and fix crashes or performance issues, if diagnostics are enabled</li>
+    </ul>
+    <p>We do not use your note content for advertising, profiling, or AI model training.</p>
+  </div>
+
+  <div class="card">
+    <h2>Data Storage &amp; Security</h2>
+    <ul>
+      <li>Notes are stored locally on your device using an encrypted local database.</li>
+      <li>Your app-lock PIN is hashed (SHA-256 with salt) and stored in secure, OS-level encrypted storage — we never see or store the raw PIN.</li>
+      <li>Biometric authentication (fingerprint/Face ID) is handled entirely by your device's operating system; Luna Notes never receives or stores biometric data.</li>
+      <li>When sync is enabled, note data is transmitted to Google's servers over an encrypted (HTTPS) connection, governed by Google's own privacy practices.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Data Sharing</h2>
+    <p>
+      We do not sell, rent, or trade your personal information or note content. We do not share
+      your data with third parties except:
+    </p>
+    <ul>
+      <li>With Google, solely to enable the sync feature you have explicitly turned on</li>
+      <li>When required to comply with applicable law, legal process, or governmental request</li>
+      <li>To protect the rights, property, or safety of our users or the public, as permitted by law</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Your Choices &amp; Rights</h2>
+    <ul>
+      <li><strong>Access &amp; Export:</strong> Export your notes as JSON at any time from Settings.</li>
+      <li><strong>Deletion:</strong> Delete individual notes, or uninstall the app to remove all locally stored data.</li>
+      <li><strong>Sync control:</strong> Enable or disable Google sync at any time.</li>
+      <li><strong>Account deletion:</strong> Disconnecting your Google account in-app revokes Luna Notes' access; you can also manage app permissions directly at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+      <li>Depending on your location, you may have additional rights under laws such as GDPR or CCPA, including the right to request a copy of your data or its deletion.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Children's Privacy</h2>
+    <p>
+      Luna Notes is not directed at children under 13 (or the relevant minimum age in your
+      jurisdiction), and we do not knowingly collect personal information from children. If you
+      believe a child has provided us with personal information, please contact us so we can
+      remove it.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. Material changes will be reflected by
+      updating the "Last updated" date above, and where appropriate, through an in-app notice.
+      Continued use of Luna Notes after changes take effect constitutes acceptance of the revised
+      policy.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy or how your data is handled, contact us at:
+    </p>
+    <p>
+      📧 lunawhizz@gmail.com<br>
+      🌐 <a href="https://lunawhizz.github.io" target="_blank" rel="noopener">lunawhizz.github.io</a>
+    </p>
+  </div>
+
+  <footer>
+    Luna Notes — where every thought finds its place under the moon. 🌙
+  </footer>
+
+</div>
+</body>
+</html>
