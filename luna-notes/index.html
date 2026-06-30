@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/luna-icon.png">
+<title>Luna Notes — Write under the moon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0620;
+    --surface: #150E35;
+    --card: #1E1650;
+    --card-elevated: #261C60;
+    --moon-gold: #FFD54F;
+    --moon-gold-deep: #FFAB00;
+    --star-white: #FFF9F0;
+    --accent: #7C4DFF;
+    --accent-light: #B388FF;
+    --text-primary: #F5F0FF;
+    --text-secondary: #B0A8D0;
+    --text-muted: #6B6388;
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-card: 20px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family:'DM Sans', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .serif{ font-family:'Baloo 2', sans-serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  /* Starfield background */
+  #stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .star{
+    position:absolute; width:2px; height:2px; background:var(--star-white);
+    border-radius:50%; opacity:0.6;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; }
+    50%{ opacity:0.9; }
+  }
+
+  section{ position:relative; z-index:1; }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 6vw;
+    backdrop-filter: blur(14px);
+    background: rgba(10,6,32,0.55);
+    border-bottom: 1px solid rgba(124,77,255,0.12);
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Baloo 2', sans-serif; font-weight:700;
+    font-size:22px; color:var(--star-white);
+  }
+  .logo-mark{ width:34px; height:34px; border-radius:9px; display:block; }
+  .logo-word{ display:flex; }
+  .lw-luna{
+    background: linear-gradient(120deg, #2A1B6E 0%, #6A3FE0 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lw-notes{
+    background: linear-gradient(120deg, #7C4DFF 0%, #E86FCB 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .nav-links{ display:flex; gap:36px; }
+  .nav-links a{
+    color: var(--text-secondary); text-decoration:none; font-size:14px;
+    letter-spacing:0.3px; transition: color .25s ease;
+  }
+  .nav-links a:hover{ color: var(--moon-gold); }
+  .nav-cta{
+    background: linear-gradient(135deg, var(--moon-gold), var(--moon-gold-deep));
+    color:#1A0A3D; font-weight:700; font-size:13px;
+    padding:10px 22px; border-radius:999px; text-decoration:none;
+    box-shadow: 0 0 0 rgba(255,213,79,0.0);
+    transition: box-shadow .3s ease, transform .2s ease;
+  }
+  .nav-cta:hover{ box-shadow: 0 0 24px rgba(255,213,79,0.35); transform: translateY(-1px); }
+  @media (max-width: 760px){ .nav-links{ display:none; } }
+
+  /* HERO */
+  .hero{
+    min-height: 100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding: 140px 6vw 80px;
+  }
+  .hero-grid{
+    width:100%; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; align-items:center; gap: 60px;
+  }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color: var(--moon-gold); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    font-weight:500; margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--moon-gold); box-shadow:0 0 8px var(--moon-gold);}
+
+  h1.hero-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700; font-size: clamp(40px, 5.6vw, 68px);
+    line-height:1.06; letter-spacing:-0.5px;
+    color: var(--star-white);
+    margin-bottom: 26px;
+  }
+  h1.hero-title em{
+     font-weight:600;
+    background: linear-gradient(135deg, var(--moon-gold) 0%, var(--moon-gold-deep) 60%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    color: var(--text-secondary); font-size:18px; line-height:1.65;
+    max-width: 460px; margin-bottom:36px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--accent), #6A3FE0);
+    color:#fff; font-weight:700; font-size:15px;
+    padding:16px 30px; border-radius:999px; text-decoration:none;
+    box-shadow: 0 8px 30px rgba(124,77,255,0.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow:0 12px 36px rgba(124,77,255,0.5); }
+  .btn-ghost{
+    color: var(--text-primary); text-decoration:none; font-size:15px; font-weight:500;
+    padding:16px 14px; display:inline-flex; align-items:center; gap:8px;
+    border-bottom:1px solid rgba(245,240,255,0.2);
+    transition: border-color .25s ease, color .25s ease;
+  }
+  .btn-ghost:hover{ color:var(--moon-gold); border-color: var(--moon-gold); }
+
+  .hero-stats{ display:flex; gap:34px; margin-top:48px; }
+  .hero-stat .num{ font-family:'JetBrains Mono', monospace; font-size:22px; color:var(--moon-gold); }
+  .hero-stat .label{ font-size:12px; color:var(--text-muted); margin-top:4px; letter-spacing:0.4px;}
+
+  /* Phone mockup */
+  .phone-wrap{ position:relative; display:flex; justify-content:center; }
+  .moon-glow{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,213,79,0.28) 0%, rgba(255,213,79,0) 70%);
+    top:-30px; left:50%; transform:translateX(-50%);
+    animation: glow-pulse 4.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes glow-pulse{
+    0%,100%{ opacity:0.6; transform:translateX(-50%) scale(1); }
+    50%{ opacity:1; transform:translateX(-50%) scale(1.07); }
+  }
+  .phone{
+    position:relative; width:280px; height:572px;
+    background: linear-gradient(165deg, #150E35, #0A0620);
+    border-radius: 38px;
+    border: 2px solid rgba(124,77,255,0.35);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 60px rgba(124,77,255,0.18) inset;
+    padding: 16px;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0px) rotate(-1.2deg); }
+    50%{ transform: translateY(-14px) rotate(1deg); }
+  }
+  .phone-screen{
+    width:100%; height:100%; border-radius:26px; overflow:hidden;
+    background: var(--bg); padding: 18px 16px; display:flex; flex-direction:column; gap:14px;
+  }
+  .phone-header{ display:flex; justify-content:space-between; align-items:center; }
+  .phone-app-name{ font-family:'Baloo 2', sans-serif;  font-weight:700; color:var(--accent-light); font-size:16px;}
+  .phone-icons{ display:flex; gap:8px; color:var(--text-muted); font-size:13px;}
+  .phone-greet{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:21px; color:var(--accent-light); }
+  .phone-sub{ font-size:11px; color:var(--text-muted); margin-top:-6px;}
+  .chip-row{ display:flex; gap:8px; }
+  .chip{ font-size:11px; padding:7px 12px; border-radius:999px; background:var(--card); color:var(--text-secondary); white-space:nowrap;}
+  .chip.active{ background:var(--accent); color:#fff; }
+  .phone-card{
+    background:var(--card); border-radius:16px; padding:14px;
+    border:1px solid rgba(124,77,255,0.25);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .phone-card .t{ font-weight:700; font-size:14px; color:var(--star-white);}
+  .phone-card .b{ font-size:11.5px; color:var(--text-secondary); }
+  .phone-card .meta{ display:flex; justify-content:space-between; align-items:center; margin-top:4px;}
+  .meta-chip{ font-size:9.5px; padding:3px 9px; border-radius:999px; background:rgba(255,171,0,0.15); color:var(--moon-gold-deep); font-family:'JetBrains Mono', monospace;}
+  .meta-time{ font-family:'JetBrains Mono', monospace; font-size:9.5px; color:var(--text-muted); display:flex; align-items:center; gap:5px;}
+  .dot-sync{ width:6px; height:6px; border-radius:50%; background:#4caf50; display:inline-block;}
+  .fab{
+    margin-top:auto; align-self:flex-end;
+    background: linear-gradient(135deg, var(--moon-gold), var(--moon-gold-deep));
+    color:#1A0A3D; font-size:11.5px; font-weight:700;
+    padding:11px 18px; border-radius:999px;
+    display:flex; align-items:center; gap:6px;
+    box-shadow:0 0 24px rgba(255,213,79,0.4);
+  }
+
+  /* SECTION wrapper */
+  .section{ padding: 110px 6vw; max-width:1180px; margin:0 auto; }
+  .section-head{ max-width:600px; margin-bottom: 64px; }
+  .section-eyebrow{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--accent-light);
+    font-weight:600; margin-bottom:14px; display:block;
+  }
+  h2.section-title{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size: clamp(30px, 3.6vw, 44px);
+    color:var(--star-white); line-height:1.15;
+  }
+  h2.section-title em{  color:var(--moon-gold); }
+  .section-desc{ color:var(--text-secondary); font-size:16px; margin-top:18px; line-height:1.7;}
+
+  /* FEATURES */
+  .feature-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+  }
+  @media (max-width:900px){ .feature-grid{ grid-template-columns: repeat(2,1fr);} }
+  @media (max-width:600px){ .feature-grid{ grid-template-columns: 1fr;} }
+  .feature-card{
+    background: var(--surface);
+    border:1px solid rgba(124,77,255,0.18);
+    border-radius: var(--r-card);
+    padding: 30px 26px;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .feature-card:hover{
+    transform: translateY(-6px);
+    border-color: rgba(255,213,79,0.4);
+    box-shadow: 0 20px 50px rgba(124,77,255,0.15);
+  }
+  .feature-icon{
+    width:46px; height:46px; border-radius:14px;
+    background: linear-gradient(135deg, rgba(124,77,255,0.25), rgba(255,213,79,0.18));
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    font-size:20px;
+  }
+  .feature-card h3{ font-family:'Baloo 2', sans-serif; font-weight:600; font-size:19px; color:var(--star-white); margin-bottom:10px;}
+  .feature-card p{ color:var(--text-secondary); font-size:14.5px; line-height:1.65; }
+
+  /* SHOWCASE / scrolling story */
+  .showcase{ background: var(--surface); border-top:1px solid rgba(124,77,255,0.12); border-bottom:1px solid rgba(124,77,255,0.12); }
+  .showcase-inner{ max-width:1180px; margin:0 auto; padding:110px 6vw; }
+  .story-row{
+    display:grid; grid-template-columns: 0.9fr 1.1fr; gap:60px; align-items:center;
+    margin-bottom:110px;
+  }
+  .story-row:last-child{ margin-bottom:0; }
+  .story-row.reverse{ direction: rtl; }
+  .story-row.reverse > *{ direction: ltr; }
+  @media (max-width:860px){ .story-row, .story-row.reverse{ grid-template-columns:1fr; direction:ltr; } }
+
+  .story-index{ font-family:'JetBrains Mono', monospace; color:var(--moon-gold-deep); font-size:13px; letter-spacing:2px; margin-bottom:14px; display:block;}
+  .story-title{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:30px; color:var(--star-white); margin-bottom:16px;}
+  .story-desc{ color:var(--text-secondary); font-size:15.5px; line-height:1.75; margin-bottom: 22px;}
+  .story-list{ list-style:none; }
+  .story-list li{ color:var(--text-secondary); font-size:14.5px; padding:8px 0 8px 24px; position:relative;}
+  .story-list li::before{ content:"☾"; position:absolute; left:0; color:var(--moon-gold); font-size:14px;}
+
+  .mock-frame{
+    background: var(--bg); border-radius: 22px; border:1px solid rgba(124,77,255,0.25);
+    padding: 22px; box-shadow: 0 26px 70px rgba(0,0,0,0.5);
+  }
+  .mock-bar{ display:flex; gap:6px; margin-bottom:16px;}
+  .mock-bar span{ width:8px; height:8px; border-radius:50%; background:var(--card-elevated);}
+
+  .pin-row{ display:flex; align-items:center; justify-content:space-between; background:var(--card); border-radius:14px; padding:14px 16px; margin-bottom:10px;}
+  .pin-row .label{ font-size:13px; color:var(--text-secondary); }
+  .pin-dots{ display:flex; gap:8px; }
+  .pin-dots span{ width:10px; height:10px; border-radius:50%; border:1.5px solid var(--moon-gold); }
+  .pin-dots span.filled{ background:var(--moon-gold); }
+
+  .sync-orbit{ position:relative; height:120px; display:flex; align-items:center; justify-content:center; }
+  .orbit-ring{ position:absolute; width:90px; height:90px; border:1px dashed rgba(255,213,79,0.4); border-radius:50%; animation: spin 6s linear infinite;}
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .orbit-moon{ position:absolute; width:14px; height:14px; border-radius:50%; background:var(--moon-gold); top:-7px; left:50%; margin-left:-7px; box-shadow:0 0 12px var(--moon-gold); }
+  .orbit-core{ width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, var(--accent), #5C35CC); box-shadow:0 0 20px rgba(124,77,255,0.5);}
+
+  /* THEME COMPARE */
+  .theme-compare{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px;}
+  @media (max-width:700px){ .theme-compare{ grid-template-columns:1fr; } }
+  .theme-card{ border-radius:18px; padding:24px; border:1px solid rgba(124,77,255,0.2);}
+  .theme-card.dark{ background:var(--bg); }
+  .theme-card.light{ background:#F5F3FF; color:#1A0A3D; }
+  .theme-card h4{ font-family:'Baloo 2', sans-serif;  margin-bottom:10px; }
+  .theme-card.dark h4{ color:var(--moon-gold);}
+  .theme-card.light h4{ color:#5C35CC; }
+  .theme-card p{ font-size:13px; }
+  .theme-card.dark p{ color: var(--text-secondary);}
+  .theme-card.light p{ color:#4A3880;}
+
+  /* SECURITY */
+  .security-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center; }
+  @media (max-width:860px){ .security-grid{ grid-template-columns:1fr; } }
+  .lock-visual{
+    background: radial-gradient(circle at 50% 30%, rgba(124,77,255,0.18), transparent 60%), var(--surface);
+    border-radius: var(--r-lg); padding:50px; text-align:center;
+    border:1px solid rgba(124,77,255,0.2);
+  }
+  .lock-visual svg{ width:90px; height:90px; }
+  .lock-caption{ color:var(--text-muted); font-size:13px; margin-top:18px; font-family:'JetBrains Mono', monospace; letter-spacing:1px;}
+
+  .security-list{ display:flex; flex-direction:column; gap:22px; }
+  .security-item{ display:flex; gap:16px; }
+  .security-item .num{ font-family:'JetBrains Mono', monospace; color:var(--moon-gold-deep); font-size:13px; padding-top:3px;}
+  .security-item h4{ font-family:'Baloo 2', sans-serif; font-weight:600; font-size:17px; color:var(--star-white); margin-bottom:6px;}
+  .security-item p{ color:var(--text-secondary); font-size:14px; line-height:1.6; }
+
+  /* PRICING / CTA */
+  .cta-band{
+    background: linear-gradient(135deg, #150E35, #1E1650 60%, #261C60);
+    border-radius: var(--r-lg);
+    padding: 70px 6vw;
+    text-align:center;
+    margin: 0 6vw 110px;
+    border:1px solid rgba(255,213,79,0.15);
+    position:relative; overflow:hidden;
+  }
+  .cta-band::before{
+    content:""; position:absolute; width:400px; height:400px; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,213,79,0.12), transparent 70%);
+    top:-150px; left:50%; transform:translateX(-50%);
+  }
+  .cta-band h2{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:clamp(28px,3.6vw,42px); color:var(--star-white); margin-bottom:16px; position:relative;}
+  .cta-band h2 em{ color:var(--moon-gold);  }
+  .cta-band p{ color:var(--text-secondary); margin-bottom:34px; position:relative; }
+  .cta-buttons{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; position:relative;}
+
+  /* FOOTER */
+  footer{ padding: 50px 6vw 40px; border-top:1px solid rgba(124,77,255,0.15); }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  footer .logo{ font-size:18px; }
+  .footer-links{ display:flex; gap:26px; }
+  .footer-links a{ color:var(--text-muted); text-decoration:none; font-size:13px; }
+  .footer-links a:hover{ color:var(--moon-gold); }
+  .footer-copy{ color:var(--text-muted); font-size:12px; width:100%; text-align:center; margin-top:30px; font-family:'JetBrains Mono', monospace;}
+
+  ::selection{ background: var(--accent); color:#fff; }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<nav>
+  <div class="logo">
+    <img src="assets/luna-icon.png" alt="Luna Notes" class="logo-mark">
+    <span class="logo-word"><span class="lw-luna">Luna</span><span class="lw-notes">Notes</span></span>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#showcase">Inside the app</a>
+    <a href="#security">Security</a>
+    <a href="#get">Get the app</a>
+  </div>
+  <a class="nav-cta" href="#get">Download</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Now in early access</span>
+      <h1 class="hero-title">Write under the <em>moon.</em></h1>
+      <p class="hero-sub">A distraction-free notes app with a night-sky soul — quiet animations, PIN &amp; biometric privacy, and a workspace that feels like it was built just for your thoughts.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#get">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2v13M6 9l6 6 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          Get Luna Notes
+        </a>
+        <a class="btn-ghost" href="#showcase">See how it works →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">100%</div><div class="label">PRIVATE BY DEFAULT</div></div>
+        <div class="hero-stat"><div class="num">2</div><div class="label">THEMES, ONE MOOD</div></div>
+        <div class="hero-stat"><div class="num">0ms</div><div class="label">CLOUD LOCK-IN</div></div>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="moon-glow"></div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-app-name">Luna Notes</div>
+            <div class="phone-icons">⌕ ▤ ◔</div>
+          </div>
+          <div>
+            <div class="phone-greet">Good morning</div>
+            <div class="phone-sub">Here are your notes for today.</div>
+          </div>
+          <div class="chip-row">
+            <div class="chip active">All</div>
+            <div class="chip">Personal</div>
+            <div class="chip">Work</div>
+            <div class="chip">Ideas</div>
+          </div>
+          <div class="phone-card">
+            <div class="t">Moonlight walk ideas</div>
+            <div class="b">Loop past the old bridge, bring the small notebook...</div>
+            <div class="meta">
+              <span class="meta-chip">Personal</span>
+              <span class="meta-time"><span class="dot-sync"></span>9:12 PM</span>
+            </div>
+          </div>
+          <div class="phone-card">
+            <div class="t">Q3 roadmap notes</div>
+            <div class="b">Sync milestone, design review, launch checklist...</div>
+            <div class="meta">
+              <span class="meta-chip">Work</span>
+              <span class="meta-time"><span class="dot-sync"></span>8:40 PM</span>
+            </div>
+          </div>
+          <div class="fab">✦ New Note</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-head">
+    <span class="section-eyebrow">Why Luna</span>
+    <h2 class="section-title">Built for thoughts that arrive <em>after dark</em> — and every hour besides.</h2>
+    <p class="section-desc">Every screen, animation, and color was tuned around one idea: capturing a thought should feel as calm as looking up at the sky.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🌙</div>
+      <h3>Moonlit design system</h3>
+      <p>Deep indigo surfaces, warm gold accents, and serif titles that give every note a sense of place — in both dark and light mode.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>PIN &amp; biometric lock</h3>
+      <p>Your notes stay yours. Unlock with a 4-digit PIN or your fingerprint, with an automatic lock timer you control.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">☁︎</div>
+      <h3>Keep in sync</h3>
+      <p>Connect your Google account and Luna quietly keeps your notes mirrored with Google Keep, so nothing's ever stranded on one device.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✦</div>
+      <h3>Categories that flex</h3>
+      <p>Personal, Work, Ideas, or your own — sort with a tap, filter with a swipe, and find what you need without digging.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⟡</div>
+      <h3>Fluid, considered motion</h3>
+      <p>Cards drift in, the compose button breathes with a soft glow, and saves confirm themselves with a quiet checkmark — never flashy, always felt.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◐</div>
+      <h3>Light mode, reimagined</h3>
+      <p>Switch to a soft lavender daytime palette without losing the moon — same warmth, same gold, different sky.</p>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" id="showcase">
+  <div class="showcase-inner">
+
+    <div class="story-row">
+      <div>
+        <span class="story-index">01 — ONBOARDING</span>
+        <h3 class="story-title">A welcome that sets the tone</h3>
+        <p class="story-desc">Three quiet screens introduce what Luna is for, before you've written a single word.</p>
+        <ul class="story-list">
+          <li>Write under the moon — a distraction-free space for every thought</li>
+          <li>Always in sync — your notes follow you through Google Keep</li>
+          <li>Your notes, locked — PIN and biometric protection from the first launch</li>
+        </ul>
+      </div>
+      <div class="mock-frame">
+        <div class="mock-bar"><span></span><span></span><span></span></div>
+        <div style="text-align:center; padding:30px 10px;">
+          <div style="font-size:46px; margin-bottom:18px;">📓</div>
+          <div class="story-title" style="font-size:24px;">Write under the moon</div>
+          <p style="color:var(--text-secondary); font-size:13.5px; margin-top:10px;">A beautiful, distraction-free space to capture every thought.</p>
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:24px;">
+            <span style="width:22px;height:6px;border-radius:3px;background:var(--accent);display:inline-block;"></span>
+            <span style="width:6px;height:6px;border-radius:3px;background:var(--card-elevated);display:inline-block;"></span>
+            <span style="width:6px;height:6px;border-radius:3px;background:var(--card-elevated);display:inline-block;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-row reverse">
+      <div>
+        <span class="story-index">02 — THE EDITOR</span>
+        <h3 class="story-title">A page that gets out of your way</h3>
+        <p class="story-desc">Title in serif, body in clean sans, autosave running quietly underneath — so you can write first and organize later.</p>
+        <ul class="story-list">
+          <li>Auto-saves every couple of seconds, with a gentle "Saved" indicator</li>
+          <li>Tap a category pill to file the note without breaking your flow</li>
+          <li>Attach images or a quick voice note from the bottom bar</li>
+        </ul>
+      </div>
+      <div class="mock-frame">
+        <div class="mock-bar"><span></span><span></span><span></span></div>
+        <div class="phone-card" style="margin-bottom:14px;">
+          <span class="chip active" style="width:fit-content;">Personal</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:13px; padding:6px 4px 18px;">Note title…</div>
+        <div style="height:1px; background:rgba(124,77,255,0.25); margin-bottom:18px;"></div>
+        <div style="color:var(--text-muted); font-size:13px; padding:0 4px 30px;">Start writing your note here…</div>
+        <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:11px; font-family:'JetBrains Mono', monospace;">
+          <span>📁 🖼 🎙</span>
+          <span><span class="dot-sync"></span> Saved 8:42 AM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-row">
+      <div>
+        <span class="story-index">03 — SYNC</span>
+        <h3 class="story-title">One note, everywhere you go</h3>
+        <p class="story-desc">Sign in with Google and Luna keeps a quiet line open to Keep — a small moon orbiting in the background tells you it's working.</p>
+        <ul class="story-list">
+          <li>Per-note sync dot: synced, pending, or local only</li>
+          <li>Manual "sync now," or let it happen automatically</li>
+          <li>Works fully offline — sync is an option, not a requirement</li>
+        </ul>
+      </div>
+      <div class="mock-frame">
+        <div class="mock-bar"><span></span><span></span><span></span></div>
+        <div class="sync-orbit">
+          <div class="orbit-ring"><div class="orbit-moon"></div></div>
+          <div class="orbit-core"></div>
+        </div>
+        <p style="text-align:center; color:var(--text-muted); font-size:12px; font-family:'JetBrains Mono', monospace; margin-top:10px;">Syncing with Google Keep…</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="section-eyebrow">One app, two skies</span>
+    <h2 class="section-title">Dark by night, <em>lavender</em> by day.</h2>
+    <p class="section-desc">Switch themes any time — Luna carries the same gold moon and warmth into a softer daytime palette.</p>
+  </div>
+  <div class="theme-compare">
+    <div class="theme-card dark">
+      <h4>Night sky</h4>
+      <p>Deep indigo backgrounds, gold crescent accents, and starlight text — built for late, focused writing.</p>
+    </div>
+    <div class="theme-card light">
+      <h4>Soft lavender</h4>
+      <p>A gentle daytime palette that keeps the same gold moon and serif titles, tuned for bright rooms.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="security">
+  <div class="security-grid">
+    <div class="lock-visual">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 18.5c2-3 3.5-5.5 3.5-9a4.5 4.5 0 119 0c0 1-.2 2-.6 3" stroke="#7C4DFF" stroke-width="1.4" stroke-linecap="round"/><path d="M9 13c2 .5 3.5 0 5-1.2M9.5 16c2.3.6 4.3.1 6-1.3M10.3 19c2.5.6 4.7.1 6.5-1.6" stroke="#7C4DFF" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <div class="lock-caption">TOUCH TO UNLOCK</div>
+    </div>
+    <div class="security-list">
+      <div class="section-head" style="margin-bottom:8px;">
+        <span class="section-eyebrow">Privacy first</span>
+        <h2 class="section-title">Your notes stay <em>yours.</em></h2>
+      </div>
+      <div class="security-item">
+        <span class="num">01</span>
+        <div><h4>PIN protection</h4><p>A 4-digit PIN hashed and stored securely on-device — never sent anywhere, never stored as plain text.</p></div>
+      </div>
+      <div class="security-item">
+        <span class="num">02</span>
+        <div><h4>Biometric unlock</h4><p>Use Face ID or a fingerprint to get in instantly, with PIN as an automatic fallback.</p></div>
+      </div>
+      <div class="security-item">
+        <span class="num">03</span>
+        <div><h4>Configurable auto-lock</h4><p>Choose immediately, 30 seconds, 1 minute, or 5 minutes of inactivity before Luna locks itself again.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band" id="get">
+  <h2>Your sky is waiting. <em>Write something.</em></h2>
+  <p>Luna Notes is in early access for Android and iOS.</p>
+  <div class="cta-buttons">
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.lunanotes.app">Get it on Google Play</a>
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.lunanotes.app" style="background:linear-gradient(135deg,#2b2b2b,#000);">Download on the App Store</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="logo">
+      <img src="assets/luna-icon.png" alt="Luna Notes" class="logo-mark" style="width:28px;height:28px;">
+      <span class="logo-word"><span class="lw-luna">Luna</span><span class="lw-notes">Notes</span></span>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 LUNAWHIZZ · LUNA NOTES — WHERE EVERY THOUGHT FINDS ITS PLACE UNDER THE MOON</div>
+</footer>
+
+<script>
+  const starField = document.getElementById('stars');
+  const count = 90;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    s.style.width = s.style.height = (Math.random()*1.6+1) + 'px';
+    starField.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
